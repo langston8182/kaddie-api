@@ -21,7 +21,7 @@ Parameters:
       au préalable dans la console AWS - voir README infra).
   SecretsManagerSecretName:
     Type: String
-    Default: kaddie/secrets
+    Default: apps/secrets
     Description: >
       Nom du secret Secrets Manager contenant les clés "preprod" et "prod",
       chacune avec MONGO_URI et DB_NAME.

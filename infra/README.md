@@ -12,7 +12,7 @@ Vérifie que l'app AWS Connector for GitHub a accès au dépôt `langston8182/ka
 
 ## 2. Secret Secrets Manager (déjà créé)
 
-Le secret `kaddie/secrets` contient les deux environnements :
+Le secret `apps/secrets` contient les deux environnements :
 
 ```json
 {
@@ -39,8 +39,8 @@ aws cloudformation deploy \
       GitHubOwner=langston8182 \
       GitHubRepo=kaddie-api \
       GitHubBranch=main \
-      SecretsManagerSecretName=kaddie/secrets \
-      SecretsManagerSecretArn=arn:aws:secretsmanager:eu-west-3:489767271637:secret:kaddie/secrets-T4x5Y5
+      SecretsManagerSecretName=apps/secrets \
+      SecretsManagerSecretArn=arn:aws:secretsmanager:eu-west-3:489767271637:secret:apps/secrets-T4x5Y5
 ```
 
 ## 4. Déclenchement

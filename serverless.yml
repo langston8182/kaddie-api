@@ -22,7 +22,7 @@ provider:
             - arn:aws:bedrock:*::foundation-model/${self:custom.alexa.bedrockFoundationModel}
             - arn:aws:bedrock:*:${aws:accountId}:inference-profile/*
   environment:
-    MONGODB_URI: ${env:MONGODB_URI, self:custom.secrets.${self:custom.secretKey.${self:provider.stage}, 'preprod'}.MONGO_URI}
+    MONGODB_URI: ${env:MONGODB_URI, self:custom.secrets.kaddie.${self:custom.secretKey.${self:provider.stage}, 'preprod'}.MONGO_URI}
     MONGODB_DB_NAME: ${env:MONGODB_DB_NAME, 'kaddie'}
     # L'en-tête x-user-id (identité factice) n'est accepté qu'en dev, tant que l'authentification n'est pas branchée.
     COGNITO_USER_POOL_ID: ${self:custom.cognito.${self:provider.stage}.userPoolId, ''}
@@ -62,7 +62,7 @@ plugins:
   - serverless-offline
 
 custom:
-  secrets: ${ssm(eu-west-3):/aws/reference/secretsmanager/kaddie/secrets}
+  secrets: ${ssm(eu-west-3):/aws/reference/secretsmanager/apps/secrets}
   secretKey:
     dev: preprod
     preprod: preprod

@@ -9,8 +9,8 @@ phases:
       - npm ci
       - |
         SECRET_JSON=$(aws secretsmanager get-secret-value --secret-id "$SECRET_NAME" --region "$AWS_REGION_DEPLOY" --query SecretString --output text)
-        export MONGODB_URI=$(node -e "const d=JSON.parse(process.argv[1]); console.log(d['$SECRET_ENV_KEY'].MONGO_URI)" "$SECRET_JSON")
-        export MONGODB_DB_NAME=$(node -e "const d=JSON.parse(process.argv[1]); console.log(d['$SECRET_ENV_KEY'].DB_NAME)" "$SECRET_JSON")
+        export MONGODB_URI=$(node -e "const d=JSON.parse(process.argv[1]); console.log(((d.kaddie)||d)['$SECRET_ENV_KEY'].MONGO_URI)" "$SECRET_JSON")
+        export MONGODB_DB_NAME=$(node -e "const d=JSON.parse(process.argv[1]); console.log(((d.kaddie)||d)['$SECRET_ENV_KEY'].DB_NAME)" "$SECRET_JSON")
   build:
     commands:
       - echo "Déploiement du stage $STAGE"
